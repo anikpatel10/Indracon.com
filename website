@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Indracon — Evidence-Based Access Solutions. Health Economics Research and Policy Advisory." />
+  <title>Indracon | Evidence-Based Access Solutions</title>
+
+  <!-- Premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #07080B;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --faint: rgba(255,255,255,0.45);
+      --border: rgba(255,255,255,0.12);
+
+      --gold: #D6B56A;
+      --gold2: #C79C46;
+
+      --shadow: 0 20px 60px rgba(0,0,0,0.55);
+      --radius: 20px;
+      --radius2: 28px;
+
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      color: var(--text);
+      background: radial-gradient(1200px 900px at 20% 10%, rgba(214,181,106,0.12), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(199,156,70,0.10), transparent 60%),
+                  radial-gradient(1200px 800px at 50% 110%, rgba(255,255,255,0.05), transparent 60%),
+                  var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{ width:min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* Top nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(7,8,11,0.78), rgba(7,8,11,0.38));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mark{
+      width: 12px; height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--gold), rgba(214,181,106,0.25));
+      box-shadow: 0 0 0 1px rgba(214,181,106,0.35), 0 10px 30px rgba(214,181,106,0.18);
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-links a{
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .nav-links a:hover{
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .cta{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.075);
+      border-color: rgba(255,255,255,0.22);
+    }
+    .btn.primary{
+      border-color: rgba(214,181,106,0.55);
+      background: linear-gradient(135deg, rgba(214,181,106,0.22), rgba(214,181,106,0.08));
+      box-shadow: 0 18px 50px rgba(214,181,106,0.12);
+    }
+    .btn.primary:hover{
+      border-color: rgba(214,181,106,0.75);
+      background: linear-gradient(135deg, rgba(214,181,106,0.28), rgba(214,181,106,0.10));
+    }
+
+    /* Hero */
+    .hero{
+      padding: 72px 0 34px;
+      position: relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214,181,106,0.28);
+      background: rgba(214,181,106,0.08);
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dot{
+      width: 7px; height: 7px; border-radius: 99px;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(214,181,106,0.12);
+    }
+
+    h1{
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(40px, 5.2vw, 66px);
+      line-height: 1.02;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .tagline{
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 300;
+      color: rgba(214,181,106,0.95);
+      font-size: clamp(18px, 2.0vw, 22px);
+      margin: 0 0 18px;
+      letter-spacing: 0.01em;
+    }
+    .lede{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 22px;
+      max-width: 62ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+      margin-bottom: 22px;
+    }
+
+    .trust-row{
+      display:flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items:center;
+      color: var(--faint);
+      font-size: 12px;
+      margin-top: 16px;
+    }
+    .trust-row .pill{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    /* Feature card column */
+    .stack{
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset: -1px;
+      background: radial-gradient(600px 220px at 15% 10%, rgba(214,181,106,0.18), transparent 55%),
+                  radial-gradient(500px 240px at 80% 30%, rgba(255,255,255,0.08), transparent 60%);
+      opacity: 0.9;
+      pointer-events:none;
+    }
+    .card > * { position: relative; }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+    }
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .mini-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mini{
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.18);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mini .k{
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.60);
+      margin-bottom: 6px;
+    }
+    .mini .v{
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    section{
+      padding: 44px 0;
+    }
+    .section-title{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    h2{
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 400;
+      margin:0;
+      font-size: clamp(26px, 3.0vw, 34px);
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 74ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .tile{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      min-height: 148px;
+    }
+    .tile:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(214,181,106,0.28);
+    }
+    .tile .label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tile .label .icon{
+      width: 28px; height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(214,181,106,0.20), rgba(255,255,255,0.05));
+      border: 1px solid rgba(214,181,106,0.25);
+      display:grid; place-items:center;
+    }
+    .tile h4{
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .tile p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Capabilities list */
+    .cap-wrap{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cap{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .cap h4{
+      margin:0 0 6px;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+    }
+    .cap p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* CTA band */
+    .cta-band{
+      border: 1px solid rgba(214,181,106,0.22);
+      background: linear-gradient(135deg, rgba(214,181,106,0.14), rgba(255,255,255,0.03));
+      border-radius: var(--radius2);
+      padding: 22px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 25px 70px rgba(214,181,106,0.08);
+    }
+    .cta-band h3{
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 400;
+      font-size: 24px;
+      margin:0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .cta-band p{
+      margin:0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--faint);
+      font-size: 12px;
+    }
+    .footer-inner{
+      display:flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .foot-links{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .foot-links a{
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Simple reveal animations */
+    .reveal{ opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show{ opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .cap-wrap{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Indracon home">
+        <span class="mark" aria-hidden="true"></span>
+        <span><strong style="color:rgba(255,255,255,0.92)">Indracon</strong> — US Health Economics & Policy</span>
+      </a>
+
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#approach">Approach</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#who">Who We Work With</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="#capabilities">Explore Expertise</a>
+        <a class="btn primary" href="#contact">Start a Conversation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow reveal">
+          <span class="dot" aria-hidden="true"></span>
+          Evidence-Based Access Solutions
+        </div>
+
+        <h1 class="reveal">Smarter payer decisions.<br>Faster market access.</h1>
+
+        <p class="tagline reveal">
+          A boutique U.S.–focused health economics and policy firm built to turn evidence into access.
+        </p>
+
+        <p class="lede reveal">
+          Indracon helps life sciences teams translate clinical value into credible economics, policy-aware strategy,
+          and payer-ready evidence—so patients can gain sustainable access in the U.S. market.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#contact">Work With Us</a>
+          <a class="btn" href="#approach">How we deliver</a>
+        </div>
+
+        <div class="trust-row reveal" aria-label="Value points">
+          <span class="pill">US Payer & Coverage Focus</span>
+          <span class="pill">Launch + Lifecycle Evidence</span>
+          <span class="pill">Clear, defensible value stories</span>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card reveal">
+          <h3>What we optimize</h3>
+          <p>
+            Efficient, evidence-grounded decisions across U.S. coverage, reimbursement, and utilization management.
+          </p>
+          <div class="mini-grid" role="list">
+            <div class="mini" role="listitem">
+              <div class="k">Outcome</div>
+              <div class="v">Reduced payer uncertainty</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Outcome</div>
+              <div class="v">Improved access success</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Outcome</div>
+              <div class="v">Evidence aligned to US reality</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Outcome</div>
+              <div class="v">Clear decisions at launch</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>How we work</h3>
+          <p>
+            Senior-led, hypothesis-driven engagements. No bloat, no generic frameworks—just high-clarity deliverables
+            designed to move payer decisions.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="reveal">Evidence first. Strategy always.</h2>
+      </div>
+
+      <p class="sub reveal">
+        Access challenges are rarely solved by messaging alone. We combine rigorous methods with pragmatic U.S. payer
+        insight to help teams align clinical value, economics, and policy dynamics.
+      </p>
+
+      <div class="grid-3">
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">◎</span> Clarity</div>
+          <h4>Decision-grade evidence</h4>
+          <p>Generate and synthesize evidence that withstands payer scrutiny and supports confident coverage decisions.</p>
+        </div>
+
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">◈</span> Fit</div>
+          <h4>US payer relevance</h4>
+          <p>Design analyses around U.S. pathways: medical vs pharmacy benefit, UM levers, policy signals, and budgets.</p>
+        </div>
+
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">◍</span> Momentum</div>
+          <h4>Launch-to-lifecycle continuity</h4>
+          <p>Build a value story that evolves—from early planning to launch, contracting, and post-launch optimization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="reveal">Core capabilities</h2>
+      </div>
+      <p class="sub reveal">
+        A focused suite of services designed to improve payer confidence, accelerate access, and strengthen value communication.
+      </p>
+
+      <div class="cap-wrap">
+        <div class="cap reveal">
+          <h4>Health Economics & Outcomes Research (HEOR)</h4>
+          <p>Cost-effectiveness, budget impact, RWE strategy, endpoints, and evidence plans that map to payer decisions.</p>
+        </div>
+
+        <div class="cap reveal">
+          <h4>U.S. Market Access Strategy</h4>
+          <p>Coverage and reimbursement strategy, value frameworks, contracting support, and access risk mitigation.</p>
+        </div>
+
+        <div class="cap reveal">
+          <h4>Payer Evidence & Value Story</h4>
+          <p>Evidence-based narratives, value drivers, and claims support—built for U.S. payers, not generic audiences.</p>
+        </div>
+
+        <div class="cap reveal">
+          <h4>Policy & Reimbursement Advisory</h4>
+          <p>Policy landscape interpretation and implications for pricing, coverage, and utilization management.</p>
+        </div>
+
+        <div class="cap reveal">
+          <h4>Comparative Effectiveness & Evidence Synthesis</h4>
+          <p>Indirect comparisons and synthesis approaches that deliver defensible estimates in the absence of head-to-head trials.</p>
+        </div>
+
+        <div class="cap reveal">
+          <h4>Launch & Lifecycle Evidence Planning</h4>
+          <p>Access readiness plans and post-launch evidence generation to sustain coverage and reduce restrictions over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section id="who">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="reveal">Who we work with</h2>
+      </div>
+
+      <p class="sub reveal">
+        We partner with organizations where evidence quality and payer relevance materially change outcomes.
+      </p>
+
+      <div class="grid-3">
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">◆</span> Innovators</div>
+          <h4>Biotech & Pharma</h4>
+          <p>Commercial, medical, and evidence teams driving coverage, reimbursement, and launch success in the U.S.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">◇</span> Investors</div>
+          <h4>Strategic partners</h4>
+          <p>Diligence and value strategy support for programs where payer risk shapes valuation and time-to-revenue.</p>
+        </div>
+        <div class="tile reveal">
+          <div class="label"><span class="icon" aria-hidden="true">⬟</span> Stakeholders</div>
+          <h4>Access ecosystem</h4>
+          <p>Support across payers, providers, and policy contexts—focused on practical, decision-ready evidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h3>Let’s make access possible.</h3>
+          <p>
+            Share your program stage and access goals. We’ll respond with a crisp point of view on evidence priorities,
+            payer risks, and the fastest path to decision-ready outputs.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <!-- Replace with your email / calendar links -->
+          <a class="btn primary" href="mailto:hello@indracon.com?subject=Indracon%20-%20Intro%20Call">Email us</a>
+          <a class="btn" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="mark" aria-hidden="true"></span>
+          <span><strong style="color:rgba(255,255,255,0.85)">Indracon</strong> · Evidence-Based Access Solutions</span>
+        </div>
+        <div style="margin-top:8px;">© <span id="year"></span> Indracon. All rights reserved.</div>
+      </div>
+
+      <div class="foot-links" aria-label="Footer links">
+        <!-- Replace with real pages when you add them -->
+        <a href="#capabilities">Capabilities</a>
+        <a href="#who">Clients</a>
+        <a href="mailto:hello@indracon.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple reveal on scroll
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
